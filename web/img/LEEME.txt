@@ -1,0 +1,30 @@
+Coloca aquí las fotos (JPG o WebP, menos de 150 KB cada una). Si falta alguna, la página muestra un ícono.
+
+img/servicios/  (aprox. 600x450)
+  clasico.jpg  fade.jpg  barba.jpg  combo.jpg  diseno.jpg
+
+img/barberos/   (cuadradas, aprox. 400x400)
+  b1.jpg  b2.jpg  b3.jpg
+
+img/galeria/    (cuadradas, aprox. 600x600; 3 por barbero)
+  b1-1.jpg b1-2.jpg b1-3.jpg
+  b2-1.jpg b2-2.jpg b2-3.jpg
+  b3-1.jpg b3-2.jpg b3-3.jpg
+
+Si cambias un nombre de archivo, cámbialo también en js/datos.js.
+
+img/fondos/     (horizontales, aprox. 1600x900, menos de 300 KB)
+  inicio.jpg   → foto del local (menú de inicio)
+  login.jpg    → barbero atendiendo (ingreso de barbero y administrador)
+  cliente.jpg  → cliente siendo atendido (se ve alrededor de las tarjetas blancas)
+Si falta una foto de fondo, se ve el azul oscuro.
+
+IMPORTANTE para las fotos de fondo: deben ser horizontales (16:9) y SIN franjas blancas ni bordes alrededor.
+Si la foto tiene bordes, se ven como columnas claras a los lados. Recórtala antes de subirla.
+Para elegir qué parte de la foto del inicio se ve, cambia --posicion-inicio en css/estilos.css (sección 16).
+
+TAMAÑO DE LAS FOTOS (importante para que la página sea rápida):
+Antes de agregar una foto, redúcela. Las fotos del celular o de cámara pueden pesar 5-10 MB y miden más de 4000 px; el navegador tarda en cargarlas y se siente lento.
+  fondos (inicio, login, cliente): máximo 1920 px de ancho, menos de 400 KB
+  servicios: máximo 1000 px en el lado más largo, menos de 150 KB
+  barberos: fotos verticales (4:5) de al menos 500 px de ancho, con el rostro en la parte de arriba

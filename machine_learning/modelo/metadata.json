@@ -1,0 +1,115 @@
+{
+  "version": "20261129-9cc9de82",
+  "entrenado_en": "2026-11-29T13:34:21",
+  "modelo": "M4_LogReg_GridSearch",
+  "random_state": 42,
+  "umbral_por_defecto": 0.45,
+  "umbral_recall70": 0.45,
+  "umbral_costo_minimo": 0.33,
+  "costos_supuestos": {
+    "costo_fn_S": 32.5,
+    "costo_fp_S": 2.0
+  },
+  "mejores_hiperparametros": {
+    "M3_RF_GridSearch": {
+      "clf__max_depth": 3,
+      "clf__min_samples_leaf": 10,
+      "clf__n_estimators": 300
+    },
+    "M4_LogReg_GridSearch": {
+      "clf__C": 0.01,
+      "clf__penalty": "l2"
+    }
+  },
+  "espacios_busqueda": {
+    "RF": {
+      "clf__n_estimators": [
+        100,
+        300
+      ],
+      "clf__max_depth": [
+        3,
+        5,
+        8
+      ],
+      "clf__min_samples_leaf": [
+        5,
+        10
+      ]
+    },
+    "LogReg": {
+      "clf__C": [
+        0.01,
+        0.1,
+        1,
+        10
+      ],
+      "clf__penalty": [
+        "l2"
+      ]
+    }
+  },
+  "supuestos_simulacion": {
+    "ventana": "12 meses, lunes a domingo (igual que la web)",
+    "volumen": "Poisson(8)/día (x1.25 sábados, x0.75 domingos) -> ~56 citas/semana (ancla: 54 del panel del MVP)",
+    "slots": "3 barberos x 8 horas; sin dos citas del mismo barbero a la misma hora",
+    "mezcla_servicios": "clasico 22%, fade 22%, barba 20%, combo 17%, diseno 19%",
+    "cliente_recurrente": "60% (supuesto por validar)",
+    "anticipacion": "gamma(1.2, 2.5) días, recortada a [0.05, 30] (media ~3 días)",
+    "cancelacion": "logística: +0.18/día de anticipación (tope 14), -1.0 si recurrente, +0.30 si hora>=19",
+    "tasa_cancelacion_objetivo": 0.16,
+    "ausentes": "4% de las citas no canceladas (no son cancelaciones; se excluyen del objetivo)"
+  },
+  "datos": {
+    "filas_totales": 2930,
+    "reales": 0,
+    "entrenamiento": 2232,
+    "prueba": 559,
+    "excluidas": {
+      "ausente": 139
+    }
+  },
+  "metricas_prueba": {
+    "umbral": 0.45,
+    "accuracy": 0.5706618962432916,
+    "recall_cancelada": 0.6666666666666666,
+    "precision_cancelada": 0.22878228782287824,
+    "f1_cancelada": 0.34065934065934067,
+    "pr_auc": 0.28610576117881276,
+    "roc_auc": 0.6520605473256726,
+    "TN": 257.0,
+    "FP": 209.0,
+    "FN": 31.0,
+    "TP": 62.0,
+    "tasa_alertas": 0.4847942754919499,
+    "costo_S": 1425.5,
+    "costo_por_100_reservas": 255.00894454382828
+  },
+  "recall_ic95": [
+    0.5698924731182796,
+    0.7634408602150538
+  ],
+  "features": [
+    "anticipacion_dias",
+    "hora_inicio",
+    "id_barbero",
+    "id_servicio",
+    "dia_semana",
+    "cliente_recurrente"
+  ],
+  "esquema_entrada": {
+    "id_barbero": "b1|b2|b3",
+    "id_servicio": "clasico|fade|barba|combo|diseno",
+    "fecha_hora_inicio": "ISO-8601",
+    "fecha_creacion_reserva": "ISO-8601",
+    "cliente_recurrente": "0|1"
+  },
+  "esquema_salida": {
+    "probabilidad": "0-1",
+    "clase": "cancelada|completada",
+    "nivel": "BAJO|MEDIO|ALTO",
+    "version_modelo": "str",
+    "umbral": "float",
+    "mensaje": "texto de negocio"
+  }
+}

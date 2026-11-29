@@ -1,0 +1,16 @@
+# Variables privadas
+.env
+api/.env
+clave.env
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Archivos internos y temporales
+.idea/
+**/.idea/
+*.bak
+
+# Registros locales de pruebas
+api/logs/*.db
