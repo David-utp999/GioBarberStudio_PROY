@@ -2,10 +2,10 @@
 // El modelo se ejecuta en el servidor (API FastAPI). Si la API no responde o no está configurada,
 // se aplica una regla manual de respaldo (degradación controlada) y el panel sigue funcionando.
 
-const RIESGO_API_URL = 'https://TU-SERVICIO.onrender.com';   // <- cambiar al desplegar la API
-const RIESGO_TIMEOUT_MS = 4000;      // si tarda más, se usa la regla de respaldo
-const RIESGO_REGLA_DIAS = 7;         // regla de respaldo: 7 o más días de anticipación -> confirmar
-const cacheRiesgo = new Map();       // evita llamar al modelo varias veces por la misma cita en una sesión
+const RIESGO_API_URL = 'https://gio-barber-api.onrender.com';
+const RIESGO_TIMEOUT_MS = 4000;
+const RIESGO_REGLA_DIAS = 7;
+const cacheRiesgo = new Map();
 
 // Cliente recurrente = tenía una cita COMPLETADA que empezó antes de crear esta reserva.
 function esClienteRecurrente(r) {
